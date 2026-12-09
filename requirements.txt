@@ -1,26 +1,31 @@
-# pdf2ko의 Python 의존성 (macOS / Windows 공통).
-# 원본 구조 확인 및 입력·출력 무결성 검사:
-pypdf>=5
-# 읽기 전용 원문 텍스트·위치 추출:
-pdfplumber>=0.11
-# 사용자가 요청한 한글 텍스트 레이어 생성:
-reportlab>=4
+# Python 의존성 (macOS / Windows 공통)
+pypdf>=5          # 원본 구조 확인 및 입력·출력 무결성 검사
+pdfplumber>=0.11  # 읽기 전용 원문 텍스트·위치 추출
+reportlab>=4      # 사용자가 요청한 한글 텍스트 레이어 생성
 
-# 한글 PDF 편집용 외부 의존성: storytold/pdfcraft의 pdfcraft-cli 실행 파일.
-# 이 requirements.txt와 pip로 설치되지 않으며 테스트 실행에도 필요합니다.
-# pip의 pdfcraft / pdf-craft 등 유사 이름을 대신 추가하지 마세요.
-# macOS: brew install pdfcraft-cli
-# 공식 배포 파일: https://github.com/storytold/pdfcraft/releases/latest
-#   macOS 수동 설치: pdfcraft-cli-<ver>-macos-universal.zip
-#   Windows 설치형: pdfcraft-<ver>-windows-<arch>.msi
-#   Windows 압축형: pdfcraft-<ver>-windows-<arch>-portable.zip
-# Windows의 <arch>는 설정 > 시스템 > 정보 > 시스템 종류에서 확인해
-# x64 또는 arm64를 선택합니다. <ver>는 릴리스의 실제 버전으로 바꿉니다.
-# MSI를 설치하거나 ZIP 전체를 풀고 pdfcraft-cli.exe가 있는 폴더를 찾습니다.
-# 그 폴더를 사용자 환경 변수 Path에 추가합니다(실행 파일 자체가 아닌 폴더).
-# Git Bash와 Codex를 다시 열고 command -v pdfcraft-cli로 확인합니다.
-# PowerShell에서 확인할 때는 Get-Command pdfcraft-cli를 사용합니다.
-# 설치 확인: pdfcraft-cli --version / pdfcraft-cli --help
-# 편집 명령·인자 확인: pdfcraft-cli tools
-# scripts/setup.sh는 Python 의존성 확인과 폴더 준비만 수행합니다.
-# 운영체제별 설치·실행·문제 해결: README.md의 "실행 환경 준비" 절
+# 외부 도구: PdfCraft CLI (pdfcraft-cli)
+# PDF 편집과 테스트에 필요하며, pip로 설치되지 않습니다.
+# PyPI의 pdfcraft / pdf-craft 등 유사 이름의 패키지로 대체할 수 없습니다.
+# 공식 릴리스: https://github.com/storytold/pdfcraft/releases/latest
+
+# macOS (Homebrew 필요)
+# 설치: brew install pdfcraft-cli
+# 업데이트: 아래 명령을 순서대로 실행합니다.
+#   brew update
+#   brew upgrade pdfcraft-cli
+# 앱과 CLI는 별도로 배포·업데이트되므로 앱 업데이트만으로 CLI는 바뀌지 않습니다.
+
+# Windows (MSI / 포터블 ZIP)
+# 설치:
+#   1. 공식 릴리스의 Assets에서 CPU에 맞는 Windows용 MSI 또는 포터블 ZIP을 받습니다.
+#      x64: 64비트 Intel/AMD, arm64: ARM, x86: 32비트 Windows.
+#   2. MSI를 실행하거나 ZIP 전체를 사용할 폴더에 압축 해제합니다.
+#   3. pdfcraft-cli.exe가 있는 폴더를 사용자 환경 변수 Path에 추가하고
+#      터미널과 Codex를 다시 엽니다.
+# 앱 내 업데이트: 도움말 > "업데이트 확인" 메뉴에서 안내에 따라 업데이트합니다.
+
+# 설치·업데이트 후 공통 확인
+#   pdfcraft-cli --version
+#   pdfcraft-cli --help
+#   pdfcraft-cli tools
+# 관련 안내: README.md의 "실행 환경 준비" 절

@@ -59,11 +59,15 @@ Homebrew로 설치합니다.
 brew install pdfcraft-cli
 ```
 
+macOS에서는 PdfCraft 앱과 CLI가 별도로 배포·업데이트됩니다. 앱을 업데이트해도 CLI는 그대로이므로 CLI도 별도로 업데이트해야 합니다.
+
 ### Windows
 
 1. [공식 릴리스의 Assets](https://github.com/storytold/pdfcraft/releases/latest)에서 CPU에 맞는 Windows용 `x64` 또는 `arm64` MSI/portable ZIP을 받습니다.
 2. MSI를 실행하거나 ZIP 전체를 압축 해제합니다.
 3. `pdfcraft-cli.exe`가 있는 폴더를 사용자 환경 변수 `Path`에 추가한 뒤 터미널과 Codex를 다시 엽니다.
+
+Windows에서는 `pdfcraft-cli.exe`가 `pdfcraft.exe`와 같은 폴더에 포함됩니다. 새 버전 MSI를 기존 설치 위에 설치하면 앱과 CLI가 함께 업데이트됩니다.
 
 ### 설치 후 공통 확인
 
